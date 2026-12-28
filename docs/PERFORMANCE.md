@@ -1,0 +1,4 @@
+# Performance plan v1.1
+All targets provisional, not achieved. Baseline: M1 MacBook Air 8 GB, Mobile renderer, exported build. Target 45–60 FPS at scaled resolution if feasible; minimum desktop/mobile tiers require named devices and measurement. At 60 FPS frame budget ~16.7 ms; at 30 FPS ~33.3 ms. Provisional total process RAM goals: desktop <1 GB, mobile <512 MB; package <500 MB. Revise after asset profiling.
+
+Prioritize visible player, camera, close hazards and readable effects. Fake mass with near animated actors, mid instancing and far silhouettes/billboards. Limit transparent overdraw, shadow casters, material variants and real-time effects. Preload critical assets. Record device, OS, engine, renderer, resolution, seed, frame time/FPS including low-percentile, RAM, and thermal observations. Run sustained mobile tests before claiming mobile support. Quality changes must not affect gameplay logic.

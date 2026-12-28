@@ -1,0 +1,19 @@
+# Project state | handoff
+
+Status: The four-minute descent now has a timecoded assault narrative, eight authored wreck fields, six player-fired crossing targets, visible squad stakes, and a final beacon landing. Owner review of pacing, combat readability, and audiovisual acceptance remains open.
+
+Current milestone: owner playtest of the complete four-minute run, especially target aiming and hit feedback, up/down controls, helmet clearance, HUD tracking, squad readability, the relay objective, sustained camera motion, radio mix, and outcome-specific landing dialogue.
+
+Implemented: Five-second sealed-tube hold; countdown and ejection at 0:08; headfirst ejection peaking above 22 km/s and decelerating to 12 km/s at the 0:30 handoff; planet visible from the opening and growing through approach; physics-driven two-axis CharacterBody3D movement with bounded travel; underdamped visual suit lean/stretch isolated from its collision body; eight fixed, telegraphed Area3D encounters with a 1.25-second damage debounce; six crossing raiders with F-to-fire, aim-radius hit checks, cooldown, hit/miss radio feedback, and bounded six-point integrity loss on an escape; non-colliding raider meshes; continuous mixed-frequency camera shake with reduced-motion support; eight individually rendered nearby allied suit pilots, 96 capsule-shaped drop pods, 32 nearby fighters, 128 distant warband silhouettes, and battle fire; full-screen world-tracked HUD; four-minute mission and landing choice at 03:38, impact at 03:55, and outcome-specific aftermath.
+
+Presentation: The opening third-person ejection transitions into a helmet-mounted first-person view as controls come online at 0:30. The camera follows the interpolated visual helmet position and attitude through the fall, hides suit geometry during first-person framing to avoid edge clipping, then restores it during the touchdown pullback. The HUD projects authored wrecks, clear courses, combat targets, the landing deck, and the selected lane onto their world positions; off-screen targets receive edge arrows. Landing deck and HUD are presentation-only. Only the eight authored hazard volumes monitor the player body.
+
+Narrative: Original Kestrel Wing assault against Veyra's surface relay; scripted inter-unit chatter; Moth's timed signal loss at 01:35 and recovery at 03:04; six timed raider engagements; beacon-driven fade of planetary fire; clean, hard, damaged, and failed impact/aftermath lines. The full script is in `docs/MISSION_SCRIPT.md`.
+
+Radio and audio: Subtitles accompany host-system TTS with per-callsign voice selection when available and distinct pitch/rate profiles. Short generated squelch/crackle bursts use a low-pass/lo-fi audio bus; system TTS itself is not routed through that bus, so this remains radio texture rather than true waveform distortion. Suit breathing/heartbeat remain subdued, atmospheric drag grows as the planet approaches, and the attributed battle score loops through touchdown.
+
+Assets and licensing: Original code, mission writing, and procedural content are MIT-licensed. Kenney and Freesound files are CC0; “Goliath” by Scott Buckley is CC BY 4.0 with required credit. Exact file-level sources and terms are in `THIRD_PARTY_NOTICES.md`, `docs/AUDIO_DESIGN.md`, and `docs/ART_BIBLE.md`.
+
+Validation: Godot `4.8.stable.official.6b1d9928d` on macOS arm64; `godot --headless --path . --script res://tests/test_playable_descent.gd` passed 275 checks; `godot --headless --editor --path . --quit` and `godot --headless --path . --quit-after 5` exited 0.
+
+Known limits: First-person helmet clearance, target reticle alignment/readability, fighter/suit/fire visibility, landing framing, and the radio mix still need interactive visual review and listening. There is no human full-run playtest, mobile/export performance or build validation; host TTS voice availability and true speech-waveform radio filtering remain platform/audio-production limits.
